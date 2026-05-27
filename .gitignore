@@ -1,0 +1,23 @@
+# Initialize the local git repository
+git init
+git branch -M main
+
+# Create the .gitignore file
+cat << 'EOF' > .gitignore
+# Ignore Python cache and virtual environments
+__pycache__/
+*.pyc
+.env
+venv/
+
+# Ignore the actual dataset (to respect CRAWDAD license)
+data/*.csv
+!data/README_DATA.md
+
+# Ignore compiled bare-metal C binaries
+edge_benchmark/run_latency
+edge_benchmark/run_accuracy
+edge_benchmark/hardware_benchmark
+edge_benchmark/test_stream.csv
+*.o
+EOF
